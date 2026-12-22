@@ -1,0 +1,46 @@
+name: Check and merge
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  # GitHub's own auto-merge isn't available for private repositories on the
+  # Free plan, so this job merges once the check passes. Drafts are left alone.
+  merge:
+    needs: check
+    if: >-
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge the checked commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # It may have been turned back into a draft while the check ran.
+          if [ "$(gh pr view "$PR_URL" --json isDraft --jq .isDraft)" = "true" ]; then
+            echo "Now a draft, so not merging."
+            exit 0
+          fi
+          gh pr merge "$PR_URL" --squash --match-head-commit "$HEAD_SHA"
