@@ -1,6 +1,7 @@
 # 3 B's Services website
 
 The pages are plain HTML and CSS in `site/`.
+The live site is at <https://3bsservices.still-water-277d.workers.dev>.
 
 ## How a change goes live
 
