@@ -1,0 +1,13 @@
+{
+  "name": "3bsservices",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "check": "html-validate \"site/**/*.html\" && node scripts/check-links.mjs && wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "html-validate": "^11.30.0",
+    "wrangler": "^4.177.0"
+  }
+}
