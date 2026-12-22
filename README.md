@@ -7,7 +7,7 @@ The pages are plain HTML and CSS in `site/`.
 1. Open a pull request into `main`.
 2. GitHub runs `npm run check`: valid HTML, no broken internal links, and a trial deploy.
 3. If the check passes, the pull request merges by itself.
-4. Cloudflare Workers deploys `main`, once the repository is connected to Cloudflare.
+4. Cloudflare Workers deploys `main`.
 
 To hold a change back, open the pull request as a **draft**. It merges after you
 mark it ready for review and the check passes.
