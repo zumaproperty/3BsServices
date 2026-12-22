@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
-    "check": "html-validate \"site/**/*.html\" && node scripts/check-links.mjs && wrangler deploy --dry-run"
+    "check": "html-validate \"site/**/*.html\" && node scripts/check-links.mjs && node --test \"test/*.test.mjs\" && wrangler deploy --dry-run"
   },
   "devDependencies": {
     "html-validate": "^11.30.0",

@@ -3,17 +3,18 @@
   // Must match the Worker's name in the Cloudflare dashboard.
   "name": "3bsservices",
   "compatibility_date": "2026-12-22",
+  "main": "src/worker.js",
   "workers_dev": true,
-  // Cloudflare creates the DNS records and certificates for these when it deploys.
-  "routes": [
-    { "pattern": "3bsservices.com", "custom_domain": true },
-    { "pattern": "www.3bsservices.com", "custom_domain": true }
-  ],
+  // 3bsservices.com and www are connected in the Cloudflare dashboard, under
+  // Settings > Domains & Routes, so a DNS problem there can't block a deploy.
   // Gives each pull request its own preview address. Cloudflare needs both lines.
   "preview_urls": true,
   "previews": {},
   "assets": {
     "directory": "./site",
+    "binding": "ASSETS",
+    // Without this, Cloudflare would serve the site's files without the password check.
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   }
 }
